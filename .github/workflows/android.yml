@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/android.yml'
-      - 'minhas-financas-0.4-revisada.zip'
+      - 'minhas-financas-0.5.zip'
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
           java-version: '21'
       - name: Extract app
         run: |
-          unzip -q minhas-financas-0.4-revisada.zip -d extracted
+          unzip -q minhas-financas-0.5.zip -d extracted
           entry=$(find extracted -name index.html -print -quit)
           test -n "$entry"
           mkdir -p www
@@ -35,10 +35,10 @@ jobs:
           npx cap add android
           npx cap sync android
           cd android
-          sed -i 's/versionCode 1/versionCode 4/; s/versionName "1.0"/versionName "0.4"/' app/build.gradle
+          sed -i 's/versionCode 1/versionCode 5/; s/versionName "1.0"/versionName "0.5"/' app/build.gradle
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: minhas-dividas-0.4-debug
+          name: minhas-dividas-0.5-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
